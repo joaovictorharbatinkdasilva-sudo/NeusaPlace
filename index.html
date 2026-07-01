@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeusaPlace| Conectando Alunos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-container">
+            <div class="auth-header">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>Bem-vindo ao NeusaPlace</h2>
+                <p>Crie sua conta estudantil para começar</p>
+            </div>
+            
+            <form id="auth-form" onsubmit="efetuarCadastro(event)">
+                <div class="input-group">
+                    <label for="reg-nome">Nome Completo</label>
+                    <input type="text" id="reg-nome" placeholder="Ex: João Silva" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-ra">RA (Registro Acadêmico) ou Matrícula</label>
+                    <input type="text" id="reg-ra" placeholder="Ex: 202612345" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-ano">Ano/Série</label>
+                    <select id="reg-ano" required>
+                        <option value="" disabled selected>Selecione seu ano</option>
+                        <option value="1º Ano">1º Ano Ensino Médio</option>
+                        <option value="2º Ano">2º Ano Ensino Médio</option>
+                        <option value="3º Ano">3º Ano Ensino Médio</option>
+                        <option value="Faculdade">Ensino Superior / Outros</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="reg-senha">Senha</label>
+                    <input type="password" id="reg-senha" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-auth">Cadastrar e Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> <span>EduMarket</span>
+        </div>
+        <nav>
+            <button class="nav-btn active" data-filter="todos">Todos</button>
+            <button class="nav-btn" data-filter="livros">Livros</button>
+            <button class="nav-btn" data-filter="uniformes">Uniformes</button>
+            <button class="nav-btn" data-filter="materiais">Materiais</button>
+        </nav>
+        <div class="header-actions">
+            <div class="user-profile-nav" id="user-display"></div>
+            <button id="toggle-announcement-btn" class="btn-sell-nav"><i class="fa-solid fa-plus"></i> Anunciar</button>
+            <button id="cart-btn"><i class="fa-solid fa-cart-shopping"></i> <span id="cart-count">0</span></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Marketplace da Sua Escola</h1>
+        <p>Negocie materiais, fardamentos e livros didáticos com segurança dentro do campus.</p>
+    </section>
+
+    <section class="announcement-section" id="announcement-section">
+        <div class="form-container">
+            <h3><i class="fa-solid fa-tag"></i> Desapegar de um Item</h3>
+            <form id="sell-form" onsubmit="publicarItem(event)">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="prod-titulo">O que você está vendendo?</label>
+                        <input type="text" id="prod-titulo" placeholder="Ex: Casaco Moletom Tam P" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="prod-categoria">Categoria</label>
+                        <select id="prod-categoria" required>
+                            <option value="livros">Livros</option>
+                            <option value="uniformes">Uniformes</option>
+                            <option value="materiais">Materiais</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prod-preco">Preço (R$)</label>
+                        <input type="number" id="prod-preco" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="prod-icone">Tipo de Item (Ícone)</label>
+                        <select id="prod-icone" required>
+                            <option value="fa-book">Livro</option>
+                            <option value="fa-shirt">Camiseta/Fardamento</option>
+                            <option value="fa-vest">Casaco/Agasalho</option>
+                            <option value="fa-calculator">Calculadora/Eletrônicos</option>
+                            <option value="fa-compass">Material de Desenho/Outros</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit-item">Colocar à Venda</button>
+                    <button type="button" class="btn-cancel-item" id="cancel-announcement">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2>Painel de Ofertas</h2>
+        <div class="products-grid" id="products-container">
+            </div>
+    </main>
+
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header">
+            <div class="user-info">
+                <div class="status-dot"></div>
+                <span id="chat-partner-name">Vendedor</span>
+            </div>
+            <button id="close-chat-btn">&times;</button>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Pergunte sobre o estado do produto...">
+            <button id="send-message-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div class="modal" id="purchase-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal-btn">&times;</span>
+            <h3>Confirmar Pedido</h3>
+            <div id="modal-product-details"></div>
+            <hr>
+            <h4>Forma de Pagamento Combinada:</h4>
+            <div class="payment-methods">
+                <label class="method-option">
+                    <input type="radio" name="payment" value="pix" checked>
+                    <i class="fa-solid fa-pix"></i> Pagar via PIX na Entrega
+                </label>
+                <label class="method-option">
+                    <input type="radio" name="payment" value="dinheiro">
+                    <i class="fa-solid fa-money-bill-wave"></i> Dinheiro físico no local
+                </label>
+            </div>
+            <p class="delivery-notice"><i class="fa-solid fa-location-dot"></i> Sugestão: Encontre o vendedor no pátio central ou biblioteca.</p>
+            <button class="btn-confirm-purchase" id="btn-final-buy">Solicitar Item</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NeusaPlace | Comunidade Escolar Protegida.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

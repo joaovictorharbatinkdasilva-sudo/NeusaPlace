@@ -1,0 +1,345 @@
+:root {
+    --bg-main: #0b0f19;
+    --bg-card: #151f32;
+    --border-color: #223452;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-color: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --success: #10b981;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Tela de Cadastro/Login (Overlay) --- */
+.auth-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(7, 10, 19, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s ease;
+}
+
+.auth-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-header i {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.auth-header h2 { font-size: 1.6rem; color: var(--text-main); }
+.auth-header p { font-size: 0.9rem; color: var(--text-muted); }
+
+.input-group {
+    margin-bottom: 1.2rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: var(--accent-color);
+}
+
+.btn-auth {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--accent-color);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.btn-auth:hover { background-color: var(--accent-hover); }
+
+/* --- Cabeçalho --- */
+header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0; z-index: 100;
+}
+
+header .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+nav { display: flex; gap: 0.5rem; }
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.nav-btn.active, .nav-btn:hover {
+    background-color: var(--border-color);
+    color: var(--accent-color);
+}
+
+.header-actions { display: flex; align-items: center; gap: 1rem; }
+
+#cart-btn {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.user-profile-nav {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border-color);
+    padding-right: 1rem;
+}
+
+/* --- Banner Hero --- */
+.hero {
+    text-align: center;
+    padding: 3.5rem 1rem;
+    background: radial-gradient(circle at top, #1e293b 0%, var(--bg-main) 100%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.5px;}
+.hero p { color: var(--text-muted); font-size: 1rem; }
+
+/* --- Vitrine / Grid --- */
+.container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; flex: 1; }
+.container h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.product-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-color);
+}
+
+.product-img {
+    height: 180px;
+    background-color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.product-info { padding: 1.2rem; display: flex; flex-direction: column; flex: 1; gap: 0.4rem; }
+.product-category { font-size: 0.7rem; text-transform: uppercase; color: var(--accent-color); font-weight: bold; }
+.product-title { font-size: 1.1rem; font-weight: 600; }
+.product-seller { font-size: 0.8rem; color: var(--text-muted); }
+.product-price { font-size: 1.3rem; font-weight: bold; color: var(--text-main); margin: 0.4rem 0; }
+
+.product-actions { display: flex; gap: 0.5rem; margin-top: auto; }
+.btn-buy { background-color: var(--accent-color); color: #000; flex: 1; padding: 0.6rem; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.btn-chat { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-main); flex: 1; padding: 0.6rem; border-radius: 6px; cursor: pointer; }
+.btn-chat:hover { background-color: var(--border-color); }
+
+/* --- Chat Flutuante --- */
+.chat-widget {
+    position: fixed; bottom: 20px; right: 20px;
+    width: 340px; height: 420px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex; flex-direction: column;
+    z-index: 1000;
+    transform: translateY(120%);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.chat-widget.open { transform: translateY(0); }
+.chat-header { background-color: #1e293b; padding: 0.9rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; border-radius: 12px 12px 0 0; }
+.user-info { display: flex; align-items: center; gap: 0.5rem; font-weight: bold; }
+.status-dot { width: 8px; height: 8px; background-color: var(--success); border-radius: 50%; }
+#close-chat-btn { background: none; border: none; color: var(--text-main); font-size: 1.4rem; cursor: pointer; }
+
+.chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; background-color: #0f172a; }
+.message { padding: 0.5rem 0.8rem; border-radius: 8px; max-width: 80%; font-size: 0.85rem; }
+.message.sent { background-color: var(--accent-color); color: #000; align-self: flex-end; font-weight: 500; }
+.message.received { background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); align-self: flex-start; }
+.message.system { background-color: transparent; color: var(--text-muted); align-self: center; text-align: center; font-size: 0.75rem; }
+
+.chat-input-area { padding: 0.7rem; border-top: 1px solid var(--border-color); display: flex; gap: 0.5rem; }
+#chat-input { flex: 1; padding: 0.5rem; background-color: var(--bg-main); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-main); outline: none; }
+#send-message-btn { background-color: var(--border-color); color: var(--accent-color); border: none; padding: 0.5rem 0.9rem; border-radius: 6px; cursor: pointer; }
+
+/* --- Modal --- */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal-content { background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 2rem; border-radius: 12px; width: 90%; max-width: 450px; position: relative; }
+.close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+.payment-methods { display: flex; flex-direction: column; gap: 0.7rem; margin: 1rem 0; }
+.method-option { border: 1px solid var(--border-color); padding: 0.7rem; border-radius: 8px; display: flex; align-items: center; gap: 0.8rem; cursor: pointer; }
+.delivery-notice { font-size: 0.8rem; color: #38bdf8; background-color: rgba(56, 189, 248, 0.1); padding: 0.6rem; border-radius: 6px; margin-bottom: 1rem; }
+.btn-confirm-purchase { width: 100%; padding: 0.75rem; background-color: var(--success); color: #000; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+footer { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border-color); margin-top: auto; background-color: var(--bg-card); }
+/* --- Seção de Anúncios --- */
+.announcement-section {
+    max-width: 1200px;
+    margin: 1.5rem auto 0 auto;
+    padding: 0 1rem;
+    display: none; /* Inicia oculto */
+}
+
+.announcement-section.show {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.form-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.form-container h3 {
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn-submit-item {
+    background-color: var(--success);
+    color: #000;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cancel-item {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-cancel-item:hover {
+    background-color: #ef4444;
+    color: #fff;
+    border-color: #ef4444;
+}
+
+.btn-sell-nav {
+    background-color: rgba(56, 189, 248, 0.1);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-sell-nav:hover {
+    background-color: var(--accent-color);
+    color: #000;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
